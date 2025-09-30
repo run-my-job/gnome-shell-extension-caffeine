@@ -7,17 +7,17 @@ on:
 
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
-    - uses: awalsh128/cache-apt-pkgs-action@latest
-      with:
-        packages: make npm
-        version: 1.0
-    - name: Install eslint
-      run: |
-        npm install -g eslint@8.57.0 eslint-plugin-jsdoc
+      - uses: actions/checkout@v4
+      - uses: awalsh128/cache-apt-pkgs-action@latest
+        with:
+          packages: make npm
+          version: 1.0
+      - name: Install eslint
+        run: |
+          npm install -g eslint@8.57.0 eslint-plugin-jsdoc
 
-    - name: Run linter target
-      run: |
-        make lint
+      - name: Run linter target
+        run: |
+          make lint

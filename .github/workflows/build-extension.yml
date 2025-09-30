@@ -7,27 +7,27 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
-    - uses: awalsh128/cache-apt-pkgs-action@latest
-      with:
-        packages: make gettext gnome-shell
-        version: 1.0
+      - uses: actions/checkout@v4
+      - uses: awalsh128/cache-apt-pkgs-action@latest
+        with:
+          packages: make gettext gnome-shell
+          version: 1.0
 
-    - name: Test extension builds from scratch
-      run: |
-        make build
+      - name: Test extension builds from scratch
+        run: |
+          make build
 
-    - name: Test extension installs
-      run: |
-        make install
+      - name: Test extension installs
+        run: |
+          make install
 
-    - uses: actions/upload-artifact@v4
-      with:
-        name: caffeine@patapon.info.zip
-        path: caffeine@patapon.info.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: caffeine@patapon.info.zip
+          path: caffeine@patapon.info.zip
 
-    - name: Test build area clean
-      run: |
-        make clean
+      - name: Test build area clean
+        run: |
+          make clean
